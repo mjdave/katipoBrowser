@@ -753,11 +753,13 @@ void EventManager::bindTui(const tui::table& rootTable)
             if(args->arrayObjects.size() >= 2 && args->arrayObjects[0]->type() == Tui_ref_type_NUMBER && args->arrayObjects[1]->type() == Tui_ref_type_FUNCTION)
             {
                 int result = addSpecificKeyChangedListener(tui::toNumber(args->arrayObjects[0])->value, tui::toFunction(args->arrayObjects[1]));
+                currentSiteCallbackIDs.insert(result);
                 return tui::newNumber(result);
             }
             else if(args->arrayObjects.size() >= 1 && args->arrayObjects[0]->type() == Tui_ref_type_FUNCTION)
             {
                 int result = addAnyKeyChangedListener(tui::toFunction(args->arrayObjects[0]));
+                currentSiteCallbackIDs.insert(result);
                 return tui::newNumber(result);
             }
             else
@@ -781,6 +783,7 @@ void EventManager::bindTui(const tui::table& rootTable)
             if(idRef->isNumber())
             {
                 removeKeyChangedListener((idRef)->numberValue());
+                currentSiteCallbackIDs.erase((idRef)->numberValue());
             }
             else
             {
@@ -862,4 +865,15 @@ void EventManager::bindTui(const tui::table& rootTable)
     });
     
     
+}
+
+
+void EventManager::setCurrentSiteKatipoTable(const tui::table& currentSiteKatipoTable_)
+{
+    currentSiteKatipoTable = currentSiteKatipoTable_;
+    for(uint32_t listenerID : currentSiteCallbackIDs)
+    {
+        removeKeyChangedListener(listenerID);
+    }
+    currentSiteCallbackIDs.clear();
 }

@@ -481,7 +481,7 @@ void KatipoBrowser::init(int argc, char *argv[])
             }
             
             EventManager::getInstance()->currentHostID = hostID;
-            EventManager::getInstance()->currentSiteKatipoTable = siteConnectionInfo.katipoTable;
+            EventManager::getInstance()->setCurrentSiteKatipoTable(siteConnectionInfo.katipoTable);
             
             tui::table sceneTable = setupScene(siteConnectionInfo, siteSavePath);
             

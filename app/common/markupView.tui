@@ -1261,7 +1261,7 @@ charFunc = function(markupView, charText, charIndex)
     {
         if(charText != "(")
         {
-            print("error: expected '('")
+            print("markup error: expected '(' found:", charText)
             return true
         }
         parser.parenthesisStackCount = 1

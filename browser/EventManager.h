@@ -7,6 +7,7 @@
 #include "SDL.h"
 #include <functional>
 #include <map>
+#include <set>
 
 class MainController;
 class Timer;
@@ -73,6 +74,8 @@ public:
 
 	int getModKey();
 	int getSecondModKey();
+    
+    void setCurrentSiteKatipoTable(const tui::table& currentSiteKatipoTable_);
 
 	Timer* debugTimer;
     
@@ -91,6 +94,7 @@ public:
     std::string currentHostID = "";
     tui::table mainKatipoTable = nullptr;
     tui::table currentSiteKatipoTable = nullptr;
+    std::set<uint32_t> currentSiteCallbackIDs;
     bool hasSetTextRect = false;
 
 private:
